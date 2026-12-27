@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cf-tiny-analytics — Privacy-First Analytics for Cloudflare Workers</title>
+  <meta name="description" content="Privacy-first, server-side analytics system for Cloudflare Workers. Zero cookies, zero trackers, zero stored IP addresses." />
+  <link rel="canonical" href="https://cfa.taim.lol/" />
+  <link rel="icon" type="image/svg+xml" href="https://taim.lol/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="https://taim.lol">taim.lol</a>
+      <nav class="nav-links">
+        <a href="https://taim.lol/#contact">Contact</a>
+        <a href="https://taim.lol/blog.html">Blog</a>
+        <a href="https://taim.lol/privacy.html">Privacy</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="subdomain">cfa.taim.lol</span>
+      <h1>Privacy First Server Side Analytics System for Cloudflare Workers.</h1>
+      <p>
+        Lightweight, open-source analytics running on Cloudflare Workers + KV. Zero cookies, zero third-party trackers, zero stored IP addresses, and a private dashboard locked behind Cloudflare Zero Trust Access.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#setup">Get Started</a>
+        <a class="btn" href="https://github.com/zreal1/cf-tiny-analytics" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Features</h2>
+      </div>
+      <div class="project-grid">
+        <div class="card">
+          <h3>Zero Cookies &amp; Trackers</h3>
+          <p>Same-origin endpoint on your own domain with any custom route prefix like <code>/_a</code>, <code>/_b</code>, or <code>/_analytics</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Sitemap-Synced Dashboard</h3>
+          <p>Automatically pulls every URL from your <code>sitemap.xml</code> so every page shows up — even with 0 views.</p>
+        </div>
+        <div class="card">
+          <h3>Cloudflare Zero Trust</h3>
+          <p>Lock your private <code>/stats</code> dashboard behind One-time PIN email access. Only you can open it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="section">
+      <div class="section-header">
+        <h2>Set up with an AI Agent</h2>
+        <button id="copy-prompt" class="btn btn-sm" type="button">Copy Prompt</button>
+      </div>
+      <p class="muted">
+        You do not need to create a KV namespace or find its ID yourself — your AI agent creates it, updates <code>wrangler.jsonc</code>, deploys the Worker, and configures Zero Trust Access automatically once you sign in.
+      </p>
+      <pre id="agent-prompt">Set up cf-tiny-analytics on my Cloudflare account by cloning and deploying https://github.com/zreal1/cf-tiny-analytics.git.
+
+Before making changes, ask me for:
+1. My website domain (e.g. https://example.com)
+2. My sitemap URL (e.g. https://example.com/sitemap.xml)
+3. The custom route prefix I want to use (optional — default: /_a)
+4. Whether I want Unique Daily Visitors enabled (optional — default: true)
+5. The email address allowed to access the private dashboard via Cloudflare Zero Trust Access
+
+If I do not specify the route prefix or unique visitors option, use the defaults (/_a and true).
+
+Then do the following step by step:
+1. Check whether I am authenticated with Cloudflare using Cloudflare MCP, Wrangler (npx wrangler), or the Cloudflare CLI (cf). If none are set up or signed in, help me sign in first.
+2. Clone https://github.com/zreal1/cf-tiny-analytics.git.
+3. Create a Cloudflare KV namespace named STATS (if it does not already exist) and get its ID using Cloudflare MCP, Wrangler, or cf.
+4. Update wrangler.jsonc with my KV namespace ID, SITE_ORIGIN, SITEMAP_URL, ROUTE_PREFIX, and ENABLE_UNIQUE_VISITORS.
+5. Update snippet.js to use my chosen ROUTE_PREFIX instead of /_a.
+6. Deploy worker.js with Wrangler (npx wrangler deploy) or the Cloudflare API/CLI, and attach the route &lt;my-domain&gt;&lt;ROUTE_PREFIX&gt;/* to the worker.
+7. Create a Cloudflare Zero Trust Access self-hosted application for &lt;my-domain&gt;&lt;ROUTE_PREFIX&gt;/stats allowing only my email with the One-time PIN identity provider.
+8. Confirm both &lt;ROUTE_PREFIX&gt;/hit and &lt;ROUTE_PREFIX&gt;/stats are live, and give me the exact snippet.js line to add to my website.</pre>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Manual Setup</h2>
+      </div>
+      <ol class="steps">
+        <li>Clone the repository: <code>git clone https://github.com/zreal1/cf-tiny-analytics.git</code></li>
+        <li>Create a KV namespace: <code>npx wrangler kv namespace create STATS</code></li>
+        <li>Edit <code>wrangler.jsonc</code> with your KV <code>id</code>, <code>SITE_ORIGIN</code>, <code>SITEMAP_URL</code>, <code>ROUTE_PREFIX</code>, and <code>ENABLE_UNIQUE_VISITORS</code>.</li>
+        <li>If you changed <code>ROUTE_PREFIX</code>, update the path in <code>snippet.js</code> to match.</li>
+        <li>Deploy with <code>npx wrangler deploy</code> and add a route: <code>&lt;your-domain&gt;&lt;ROUTE_PREFIX&gt;/*</code>.</li>
+        <li>Protect <code>&lt;your-domain&gt;&lt;ROUTE_PREFIX&gt;/stats</code> with Cloudflare Zero Trust Access (One-time PIN).</li>
+        <li>Add <code>snippet.js</code> to your website.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://taim.lol">taim.lol</a>
+        <a href="https://taim.lol/blog.html">Blog</a>
+        <a href="https://taim.lol/privacy.html">Privacy</a>
+      </div>
+      <a href="https://github.com/zreal1/cf-tiny-analytics" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

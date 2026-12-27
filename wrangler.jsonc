@@ -1,0 +1,17 @@
+{
+  "name": "cf-tiny-analytics",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "kv_namespaces": [
+    {
+      "binding": "STATS",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://example.com",
+    "SITEMAP_URL": "https://example.com/sitemap.xml",
+    "ROUTE_PREFIX": "/_a",
+    "ENABLE_UNIQUE_VISITORS": "true"
+  }
+}
