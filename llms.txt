@@ -1,0 +1,9 @@
+# cf-tiny-analytics
+
+> Privacy-first, server-side analytics tool for Cloudflare Workers + KV. Zero cookies, zero trackers, zero stored IP addresses.
+
+## Links
+- [Launch Page](https://cfa.taim.lol/)
+- [GitHub Repository](https://github.com/zreal1/cf-tiny-analytics)
+- [Blog Post](https://taim.lol/blog/cf-tiny-analytics/)
+- [Author](https://taim.lol/)
